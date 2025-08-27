@@ -1,9 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育资源导航平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e6ed;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 36px;
+        }
+
+        .logo span {
+            color: #2c3e50;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fff;
+            color: #333;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #e0e6ed;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 160px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: #3498db;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .card-link:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #e0e6ed;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><i class="fas fa-graduation-cap"></i>学习<span>资源</span>中心</div>
+            <div class="nav-tabs">
+                <div class="tab active" data-target="courseware"><i class="fas fa-book"></i>课件资源</div>
+                <div class="tab" data-target="exercises"><i class="fas fa-pen-fancy"></i>习题展示</div>
+                <div class="tab" data-target="videos"><i class="fas fa-video"></i>视频网课</div>
+            </div>
+        </header>
+
+        <main>
+            <!-- 课件资源 -->
+            <section id="courseware" class="content-section active">
+                <h2 class="section-title">课件资源</h2>
+                <div class="cards-container">
+                    <!-- 高中语文课件 -->
+                    <div class="card" data-link="https://www.renjiaoshe.com/gaozhongyuwen/bixiu1/">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="语文课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中语文常用课件</h3>
+                            <p class="card-desc">提供高中语文必修一课件，适用于教师和学生使用。</p>
+                            <a class="card-link" href="https://www.renjiaoshe.com/gaozhongyuwen/bixiu1/">查看详情 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 高中数学课件 -->
+                    <div class="card" data-link="https://www.renjiaoshe.com/gaozhongshuxue/bixiu1/">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="数学课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中数学常用课件</h3>
+                            <p class="card-desc">包括代数、几何等内容的数学课件。</p>
+                            <a class="card-link" href="https://www.renjiaoshe.com/gaozhongshuxue/bixiu1/">查看详情 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 高中英语课件 -->
+                    <div class="card" data-link="https://www.en-sky.com/post/1198.html">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="英语课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中英语常用课件</h3>
+                            <p class="card-desc">提供英语语法讲解、阅读理解、词汇扩展等课件。</p>
+                            <a class="card-link" href="https://www.en-sky.com/post/1198.html">查看详情 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 高中物理课件 -->
+                    <div class="card" data-link="https://www.1ppt.com/kejian/wuli/wulikejian15.html">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="物理课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中物理常用课件</h3>
+                            <p class="card-desc">提供物理学科基础知识、力学、电学等课件。</p>
+                            <a class="card-link" href="https://www.1ppt.com/kejian/wuli/wulikejian15.html">查看详情 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 高中化学课件 -->
+                    <div class="card" data-link="https://www.1ppt.com/kejian/huaxue/huaxuekejian4.html">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1554475901-4538ddfbccc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="化学课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中化学常用课件</h3>
+                            <p class="card-desc">包含化学基础知识、反应原理等课件。</p>
+                            <a class="card-link" href="https://www.1ppt.com/kejian/huaxue/huaxuekejian4.html">查看详情 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 高中生物课件 -->
+                    <div class="card" data-link="https://www.1ppt.com/kejian/shengwu/shengwukejian8.html">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="生物课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中生物常用课件</h3>
+                            <p class="card-desc">包括细胞学、遗传学等生物学科知识课件。</p>
+                            <a class="card-link" href="https://www.1ppt.com/kejian/shengwu/shengwukejian8.html">查看详情 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 高中历史课件 -->
+                    <div class="card" data-link="https://www.1ppt.com/kejian/lishi/lishikejian_6.html">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1583324113626-70df0f4deaab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="历史课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中历史常用课件</h3>
+                            <p class="card-desc">提供中国历史、世界历史等相关内容的课件。</p>
+                            <a class="card-link" href="https://www.1ppt.com/kejian/lishi/lishikejian_6.html">查看详情 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 高中政治课件 -->
+                    <div class="card" data-link="https://www.1ppt.com/kejian/zhengzhi/804/kejian_5.html">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1589256989903a0a8b2cb7236?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="政治课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中政治常用课件</h3>
+                            <p class="card-desc">包括政治思想、社会问题、经济学等内容的课件。</p>
+                            <a class="card-link" href="https://www.1ppt.com/kejian/zhengzhi/804/kejian_5.html">查看详情 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 高中地理课件 -->
+                    <div class="card" data-link="https://www.1ppt.com/kejian/dili/dilikejian_6.html">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="地理课件">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">高中地理常用课件</h3>
+                            <p class="card-desc">包括地理学科的各类教学资源，适合学生学习地理。</p>
+                            <a class="card-link" href="https://www.1ppt.com/kejian/dili/dilikejian_6.html">查看详情 →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 习题展示 -->
+           <section id="exercises" class="content-section">
+    <h2 class="section-title">习题展示</h2>
+    <div class="cards-container">
+        <!-- 高中语文习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="语文习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">语文习题</h3>
+                <p class="card-desc">包括古诗文、现代文阅读理解等习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中数学习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="数学习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">数学习题</h3>
+                <p class="card-desc">包含代数、几何等数学习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中英语习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="英语习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">英语习题</h3>
+                <p class="card-desc">包含英语语法、阅读理解等习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中物理习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="物理习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">物理习题</h3>
+                <p class="card-desc">包括力学、电学、光学等物理学科习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中化学习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1554475901-4538ddfbccc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="化学习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">化学习题</h3>
+                <p class="card-desc">涵盖基础化学知识、反应方程式等习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中生物习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="生物习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">生物习题</h3>
+                <p class="card-desc">包括细胞学、遗传学等生物学科习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中历史习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1583324113626-70df0f4deaab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="历史习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">历史习题</h3>
+                <p class="card-desc">涵盖中国历史、世界历史等相关习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中政治习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1589256989903a0a8b2cb7236?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="政治习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">政治习题</h3>
+                <p class="card-desc">涉及政治思想、社会问题、经济学等习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中地理习题 -->
+        <div class="card" data-link="https://www.gaokao.com/zyk/gzkj/">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="地理习题">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">地理习题</h3>
+                <p class="card-desc">包含地理基础知识、地图使用等习题。</p>
+                <a class="card-link" href="https://www.gaokao.com/zyk/gzkj/">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</section>
 
 
+            <!-- 视频网课 -->
+<section id="videos" class="content-section">
+    <h2 class="section-title">视频网课</h2>
+    <div class="cards-container">
+        <!-- 高中语文网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1160-1001697">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="语文网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">语文常用网课</h3>
+                <p class="card-desc">包含古诗文、阅读技巧的网课资源。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1160-1001697">查看详情 →</a>
+            </div>
+        </div>
 
+        <!-- 高中数学网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1159-1001687">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="数学网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">数学常用网课</h3>
+                <p class="card-desc">提供数学各大模块的网课学习资源。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1159-1001687">查看详情 →</a>
+            </div>
+        </div>
 
+        <!-- 高中英语网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1165-1001705">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="英语网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">英语常用网课</h3>
+                <p class="card-desc">提供英语语法、写作技巧等网课资源。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1165-1001705">查看详情 →</a>
+            </div>
+        </div>
 
+        <!-- 高中物理网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1160-1001699">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="物理网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">物理常用网课</h3>
+                <p class="card-desc">提供物理学科的网课学习资源。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1160-1001699">查看详情 →</a>
+            </div>
+        </div>
 
+        <!-- 高中化学网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1165-1001703">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1554475901-4538ddfbccc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="化学网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">化学常用网课</h3>
+                <p class="card-desc">提供化学学科的基础网课。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1165-1001703">查看详情 →</a>
+            </div>
+        </div>
 
-12123
-123123
+        <!-- 高中生物网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1162-1001702">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="生物网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">生物常用网课</h3>
+                <p class="card-desc">提供生物学科的网课学习资源。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1162-1001702">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中历史网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1162-1001700">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1583324113626-70df0f4deaab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="历史网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">历史常用网课</h3>
+                <p class="card-desc">提供中国历史、世界历史的网课资源。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1162-1001700">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中政治网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1165-1001706">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1589256989903a0a8b2cb7236?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="政治网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">政治常用网课</h3>
+                <p class="card-desc">提供政治思想、社会问题、经济学等网课资源。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1165-1001706">查看详情 →</a>
+            </div>
+        </div>
+
+        <!-- 高中地理网课 -->
+        <div class="card" data-link="https://www.xuetangx.com/course/1160-1001698">
+            <div class="card-img">
+                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="地理网课">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">地理常用网课</h3>
+                <p class="card-desc">提供地理学科的网课资源。</p>
+                <a class="card-link" href="https://www.xuetangx.com/course/1160-1001698">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+        </main>
+
+        <footer>
+            <p>© 2023 学习资源中心 | 提供优质教育资源导航服务</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.getAttribute('data-target');
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === target) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // 添加卡片点击跳转功能
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    // 防止点击链接时触发卡片跳转
+                    if (e.target.tagName !== 'A') {
+                        const link = card.getAttribute('data-link');
+                        if (link) {
+                            window.open(link, '_blank');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
